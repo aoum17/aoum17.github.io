@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songkran Shopping Story - EN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Kanit:wght@300;400;600;700;900&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: 'Kanit', sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1920px;
+    background: linear-gradient(160deg, #0d0520 0%, #1a0835 35%, #0a1530 70%, #050d20 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 72px;
+    gap: 32px;
+  }
+
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .glow-1 {
+    position: absolute;
+    width: 700px; height: 700px;
+    top: -200px; right: -200px;
+    background: radial-gradient(circle, rgba(255,100,0,0.13) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .glow-2 {
+    position: absolute;
+    width: 600px; height: 600px;
+    bottom: 100px; left: -200px;
+    background: radial-gradient(circle, rgba(0,140,255,0.11) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .glow-3 {
+    position: absolute;
+    width: 400px; height: 400px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,200,0,0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .top-deco {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .deco-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 52px;
+    color: white;
+    display: block;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 0 20px rgba(255,150,0,0.3));
+    letter-spacing: 1px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 2px;
+    padding: 9px 32px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(255,106,0,0.35);
+  }
+
+  .title-block {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .title-main {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 900;
+    font-size: 68px;
+    color: #ffffff;
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+
+  .title-sub {
+    font-family: 'Sarabun', sans-serif;
+    font-weight: 300;
+    font-size: 24px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 10px;
+    letter-spacing: 2px;
+  }
+
+  .dates-row {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .date-pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 18px 36px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+
+  .date-label {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 17px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .date-main {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    color: #ffffff;
+  }
+
+  .date-sub {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+
+  .date-pill-go .date-main { color: #ff9a3c; }
+  .date-pill-back .date-main { color: #3cb8ff; }
+  .date-arrow { font-size: 36px; color: rgba(255,255,255,0.25); }
+
+  .divider {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+
+  .routes {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+  }
+
+  .route-block {
+    border-radius: 24px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .route-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.09);
+  }
+
+  .route-th { background: linear-gradient(135deg, rgba(255,106,0,0.16) 0%, rgba(238,9,121,0.10) 100%); }
+  .route-cn { background: linear-gradient(135deg, rgba(0,130,255,0.16) 0%, rgba(0,200,180,0.10) 100%); }
+
+  .flag-pair {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .flag-emoji { font-size: 52px; }
+  .fly-icon { font-size: 28px; color: rgba(255,255,255,0.35); }
+
+  .route-info { flex: 1; }
+
+  .route-direction {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .route-title {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 4px 14px;
+  }
+
+  .price-box { flex-shrink: 0; text-align: center; }
+
+  .price-val {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .price-val-blue {
+    background: linear-gradient(135deg, #00d4ff, #0070ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .price-unit {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 17px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 3px;
+  }
+
+  .table-section {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+  }
+
+  .table-title {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Sarabun', sans-serif;
+  }
+
+  th {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    padding: 14px 20px;
+    text-align: left;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.07);
+  }
+
+  td {
+    font-size: 19px;
+    color: rgba(255,255,255,0.8);
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .td-route {
+    font-weight: 700;
+    font-family: 'Kanit', sans-serif;
+    font-size: 19px;
+    color: #fff;
+  }
+
+  .td-price-orange {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #ffaa44;
+  }
+
+  .td-price-blue {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #44ccff;
+  }
+
+  .notes {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .note-card {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .note-icon { font-size: 28px; }
+  .note-head { font-family: 'Kanit', sans-serif; font-weight: 700; font-size: 18px; color: #fff; }
+  .note-body { font-family: 'Sarabun', sans-serif; font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  .footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 20px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  .footer-highlight { color: #ff8c00; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="dots"></div>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+  <div class="glow-3"></div>
+
+  <!-- Top deco -->
+  <div class="top-deco">
+    <span class="deco-name">✈️ The China Bound ✈️</span>
+    <div class="badge">🎉 Songkran 2026 🎉</div>
+  </div>
+
+  <!-- Title -->
+  <div class="title-block">
+    <div class="title-main">Shopping &<br>Delivery Service</div>
+    <div class="title-sub">Flying During Songkran</div>
+  </div>
+
+  <!-- Dates -->
+  <div class="dates-row">
+    <div class="date-pill date-pill-go">
+      <div class="date-label">✈️ Departure</div>
+      <div class="date-main">Apr 14</div>
+      <div class="date-sub">Thailand → Guangzhou</div>
+    </div>
+    <div class="date-arrow">⟷</div>
+    <div class="date-pill date-pill-back">
+      <div class="date-label">🏠 Return</div>
+      <div class="date-main">Apr 22</div>
+      <div class="date-sub">Guangzhou → Thailand</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Routes -->
+  <div class="routes">
+    <div class="route-block route-th">
+      <div class="flag-pair">
+        <span class="flag-emoji">🇹🇭</span>
+        <span class="fly-icon">✈️</span>
+        <span class="flag-emoji">🇨🇳</span>
+      </div>
+      <div class="route-info">
+        <div class="route-direction">14 Apr · Thailand → Guangzhou</div>
+        <div class="route-title">Thailand ➡️ Guangzhou</div>
+        <div class="chips">
+          <span class="chip">📦 No minimum order</span>
+          <span class="chip">🏪 Buy from 7-Eleven</span>
+          <span class="chip">🍿 Thai snacks welcome</span>
+        </div>
+      </div>
+      <div class="price-box">
+        <div class="price-val">200</div>
+        <div class="price-unit">THB / kg</div>
+      </div>
+    </div>
+
+    <div class="route-block route-cn">
+      <div class="flag-pair">
+        <span class="flag-emoji">🇨🇳</span>
+        <span class="fly-icon">✈️</span>
+        <span class="flag-emoji">🇹🇭</span>
+      </div>
+      <div class="route-info">
+        <div class="route-direction">22 Apr · Guangzhou → Thailand</div>
+        <div class="route-title">Guangzhou ➡️ Thailand</div>
+        <div class="chips">
+          <span class="chip">💱 RMB is expensive now</span>
+          <span class="chip">📩 Feel free to enquire</span>
+        </div>
+      </div>
+      <div class="price-box">
+        <div class="price-val price-val-blue">5.50</div>
+        <div class="price-unit">THB / ¥ RMB</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Table -->
+  <div class="table-section">
+    <div class="table-title">📋 Rate Summary</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Date</th>
+          <th>Rate</th>
+          <th>Unit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-route">🇹🇭 ➡️ 🇨🇳 Thailand → Guangzhou</td>
+          <td>Apr 14, 2026</td>
+          <td class="td-price-orange">200 THB</td>
+          <td>/ kg</td>
+        </tr>
+        <tr>
+          <td class="td-route">🇨🇳 ➡️ 🇹🇭 Guangzhou → Thailand</td>
+          <td>Apr 22, 2026</td>
+          <td class="td-price-blue">5.50 THB</td>
+          <td>/ ¥ RMB</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Notes -->
+  <div class="notes">
+    <div class="note-card">
+      <div class="note-icon">💬</div>
+      <div class="note-head">Ask First</div>
+      <div class="note-body">DM me anytime. Small items are always welcome!</div>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">🛒</div>
+      <div class="note-head">Buy For You</div>
+      <div class="note-body">Can shop from 7-Eleven or other stores in Thailand.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">📸</div>
+      <div class="note-head">Send a Photo</div>
+      <div class="note-body">Send item photos to check weight & price first.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-text">
+      📩 <span class="footer-highlight">DM me anytime!</span> · Happy to help 🙏
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
